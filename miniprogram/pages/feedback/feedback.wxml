@@ -1,0 +1,68 @@
+<view class="wrap {{goldMode ? 'theme-gold' : ''}}">
+  <!-- 激励横幅 -->
+  <view class="reward-banner">
+    <view class="reward-title">✦ 反馈有礼 · 采纳即赠 7 天黑金权益</view>
+    <view class="reward-desc">无论是解析异常、页面 Bug 还是功能建议，一经采纳将自动发放 7 天黑金权益（含专属黑金皮肤）。</view>
+  </view>
+
+  <!-- 提交表单卡片 -->
+  <view class="card">
+    <view class="field-label">反馈类型</view>
+    <view class="kind-row">
+      <button class="kind-btn {{kind === 'bug' ? 'kind-on' : ''}}" data-kind="bug" bindtap="pickKind">问题反馈 (Bug)</button>
+      <button class="kind-btn {{kind === 'idea' ? 'kind-on' : ''}}" data-kind="idea" bindtap="pickKind">功能优化建议</button>
+    </view>
+
+    <view class="field-label">详细描述</view>
+    <view class="box">
+      <textarea
+        class="fb-input"
+        value="{{content}}"
+        bindinput="onContent"
+        maxlength="500"
+        placeholder="{{kind === 'bug' ? '请描述遇到的问题（例如哪个平台、什么操作下报错）…' : '说说你希望增加的功能或体验优化方向…'}}"
+        placeholder-class="fb-ph"
+        disabled="{{busy}}"
+      />
+      <view class="char-count">{{content.length}}/500</view>
+    </view>
+
+    <view class="field-label">联系方式（选填）</view>
+    <input
+      class="contact-input"
+      value="{{contact}}"
+      bindinput="onContact"
+      maxlength="80"
+      placeholder="微信号或邮箱，方便与你确认细节"
+      placeholder-class="fb-ph"
+      disabled="{{busy}}"
+    />
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <button class="primary submit-btn" hover-class="primary-hover" bindtap="submit" disabled="{{busy}}" loading="{{busy}}">
+      {{busy ? '正在提交…' : '提交反馈'}}
+    </button>
+  </view>
+
+  <!-- 我的反馈记录 -->
+  <view class="card">
+    <view class="heading list-head">我的反馈记录</view>
+    <view wx:if="{{!items.length}}" class="empty-tip">还没有提交过反馈，期待你的好建议</view>
+    <view wx:else class="fb-list">
+      <view class="fb-item" wx:for="{{items}}" wx:key="id">
+        <view class="row fb-top">
+          <view class="fb-tags">
+            <text class="tag-kind">{{item.kind === 'bug' ? 'Bug' : '建议'}}</text>
+            <text class="fb-time">{{item.created_at}}</text>
+          </view>
+          <text class="status-tag {{item.status === 'adopted' ? 'status-adopted' : (item.status === 'closed' ? 'status-closed' : 'status-pending')}}">
+            {{item.status === 'adopted' ? ('✦ 已采纳 +' + item.reward_days + '天黑金') : (item.status === 'closed' ? '已处理' : '待审核')}}
+          </text>
+        </view>
+        <view class="fb-content">{{item.content}}</view>
+        <view wx:if="{{item.reply}}" class="fb-reply">开发者回复：{{item.reply}}</view>
+      </view>
+    </view>
+  </view>
+</view>

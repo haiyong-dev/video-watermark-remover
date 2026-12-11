@@ -1,0 +1,69 @@
+<view class="wrap {{goldMode ? 'theme-gold' : ''}}">
+  <!-- 平台分段切换器 -->
+  <view class="platforms">
+    <button
+      wx:for="{{guides}}"
+      wx:key="name"
+      class="plat-btn {{active === index ? 'chosen' : ''}}"
+      bindtap="select"
+      data-index="{{index}}"
+    >{{item.name}}</button>
+  </view>
+
+  <!-- 平台复制步骤 -->
+  <view class="card">
+    <view class="card-title-row">
+      <view class="accent-bar"></view>
+      <view class="heading">从{{current.name}}复制作品链接</view>
+    </view>
+
+    <view wx:for="{{current.steps}}" wx:key="index" class="step">
+      <view class="step-title">
+        <text class="number">{{index + 1}}</text>
+        <text class="step-text">{{item[0]}}</text>
+      </view>
+      <view class="detail">{{item[1]}}</view>
+      <view class="shot {{current.id}}-{{index}}">
+        <image src="/pages/guide/{{current.id}}-{{index}}.jpg" mode="widthFix" class="screen" />
+        <view class="marker"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 回到小程序解析保存步骤 -->
+  <view class="card">
+    <view class="card-title-row">
+      <view class="accent-bar"></view>
+      <view class="heading">回到海拥，解析并保存</view>
+    </view>
+
+    <view class="step-title">
+      <text class="number">3</text>
+      <text class="step-text">粘贴到工作台</text>
+    </view>
+    <view class="detail">在「作品链接」旁点「粘贴链接」，允许读取剪贴板，再点「一键解析去水印」。也可以长按输入框手动粘贴。换作品时，直接点「粘贴链接」即可替换上一条。</view>
+
+    <view class="step-title">
+      <text class="number">4</text>
+      <text class="step-text">选择要保存的素材</text>
+    </view>
+    <view class="detail">想全部带走，点「一键保存全部素材」。只想保存其中一项，可以切换结果页的标签：</view>
+
+    <view class="options-list">
+      <view class="option">
+        <text class="opt-title">视频或图集</text>
+        <text class="opt-desc">点「保存无水印视频」，或在图集里逐张保存。首次写入手机相册时，请允许相册权限。</text>
+      </view>
+      <view class="option">
+        <text class="opt-title">封面</text>
+        <text class="opt-desc">切换到「封面」标签，确认图片后点「保存高清封面」。</text>
+      </view>
+      <view class="option">
+        <text class="opt-title">标题或文案</text>
+        <text class="opt-desc">点「复制」可粘贴到其他应用；点「存入我的」后，可在「我的 → 已存文本」里随时查看。</text>
+      </view>
+    </view>
+  </view>
+
+  <navigator class="primary back" hover-class="primary-hover" open-type="switchTab" url="/pages/home/home">去工作台粘贴链接</navigator>
+</view>

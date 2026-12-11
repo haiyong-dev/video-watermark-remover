@@ -1,0 +1,127 @@
+<view class="wrap {{goldMode ? 'theme-gold' : ''}}">
+  <!-- 品牌与黑金权益概览卡 -->
+  <view class="profile-card {{quota && quota.is_vip ? 'profile-vip' : ''}}">
+    <view class="profile-orb"></view>
+    <view class="profile-top">
+      <image class="brand-mark" src="/assets/haiyong-logo.jpg" mode="aspectFill" />
+      <view class="brand-info">
+        <view class="brand-title-row">
+          <view class="brand-title">海拥视频提取去水印</view>
+          <text wx:if="{{quota && quota.is_vip}}" class="vip-tag">BLACK GOLD</text>
+        </view>
+        <view wx:if="{{quota && quota.is_vip}}" class="brand-sub">
+          黑金权益有效期至 {{quota.vip_until_str}} · 剩余 {{quota.vip_days_left}} 天
+        </view>
+        <view wx:else class="brand-sub">我的本地工作台 · 记录仅保存在本机</view>
+      </view>
+    </view>
+
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-num">{{quota ? (quota.is_vip ? '不限' : quota.daily_remaining) : '-'}}</text>
+        <text class="stat-label">{{quota && quota.is_vip ? '黑金解析' : '今日免费'}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{items.length}}</text>
+        <text class="stat-label">最近解析</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{notes.length}}</text>
+        <text class="stat-label">已存文本</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 专属皮肤切换卡（黑金权益生效期间可见） -->
+  <view wx:if="{{quota && quota.is_vip}}" class="card skin-card">
+    <view class="row">
+      <view>
+        <view class="skin-title">尊享外观主题</view>
+        <view class="sub">黑金权益已解锁专属曜石黑金皮肤</view>
+      </view>
+      <view class="skin-switch">
+        <button class="btn-auto skin-opt {{themePref !== 'blue' ? 'skin-opt-on' : ''}}" data-mode="gold" bindtap="switchSkin">黑金</button>
+        <button class="btn-auto skin-opt {{themePref === 'blue' ? 'skin-opt-on' : ''}}" data-mode="blue" bindtap="switchSkin">海洋蓝</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近解析 -->
+  <view class="card">
+    <view class="row card-head">
+      <view class="title-with-dot">
+        <view class="dot-bar"></view>
+        <view class="heading">最近解析</view>
+      </view>
+      <button wx:if="{{items.length}}" class="btn-auto link-clear" hover-class="clear-hover" bindtap="clear">清空记录</button>
+    </view>
+
+    <view wx:if="{{!items.length}}" class="empty">
+      <view class="empty-icon">✦</view>
+      <view class="empty-title">还没有解析记录</view>
+      <text class="sub">成功解析的作品链接会保存在这里，方便随时复用</text>
+    </view>
+
+    <view wx:else class="list">
+      <button class="item" hover-class="item-hover" wx:for="{{items}}" wx:key="link" bindtap="again" data-index="{{index}}">
+        <view class="item-main">
+          <view class="name">{{item.title || '未命名作品'}}</view>
+          <view class="item-meta">
+            <text class="plat-tag">{{item.platform}}</text>
+            <text class="meta-tip">点击再次解析</text>
+          </view>
+        </view>
+        <view class="chevron"></view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 已存文本 -->
+  <view class="card" wx:if="{{notes.length}}">
+    <view class="row card-head">
+      <view class="title-with-dot">
+        <view class="dot-bar dot-sky"></view>
+        <view class="heading">已存文本</view>
+      </view>
+    </view>
+    <view class="list">
+      <button class="item" hover-class="item-hover" wx:for="{{notes}}" wx:key="id" data-index="{{index}}" bindtap="readNote">
+        <view class="item-main">
+          <view class="name">{{item.label}}</view>
+          <view class="item-meta">
+            <text wx:if="{{item.title}}" class="note-tag">标题</text>
+            <text wx:if="{{item.caption}}" class="note-tag">文案</text>
+            <text class="meta-tip">点击查看与复制</text>
+          </view>
+        </view>
+        <view class="chevron"></view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 反馈建议卡片 -->
+  <button class="card share-card" hover-class="item-hover" bindtap="openFeedback">
+    <view class="share-left">
+      <view class="share-icon">✎</view>
+      <view>
+        <view class="share-title">反馈 Bug 与优化建议</view>
+        <view class="sub">建议被采纳即赠 {{quota ? (quota.feedback_vip_days || 7) : 7}} 天黑金权益</view>
+      </view>
+    </view>
+    <view class="chevron"></view>
+  </button>
+
+  <!-- 分享卡片 -->
+  <button class="card share-card" hover-class="item-hover" open-type="share">
+    <view class="share-left">
+      <view class="share-icon">↗</view>
+      <view>
+        <view class="share-title">分享给朋友</view>
+        <view class="sub">把简洁好用的视频提取工具分享给好友</view>
+      </view>
+    </view>
+    <view class="chevron"></view>
+  </button>
+</view>

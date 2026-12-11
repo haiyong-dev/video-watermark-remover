@@ -1,0 +1,23 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Local secrets & runtime SQLite databases
+.env
+server/.env
+server/quota.db
+server/quota.db-shm
+server/quota.db-wal
+data/
+
+# WeChat DevTools local private settings
+project.private.config.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

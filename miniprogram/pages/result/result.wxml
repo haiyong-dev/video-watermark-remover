@@ -1,0 +1,146 @@
+<view wx:if="{{result}}" class="wrap {{goldMode ? 'theme-gold' : ''}}">
+  <!-- 作品概览卡片 -->
+  <view class="card summary-card">
+    <view class="row summary-top">
+      <view class="meta-badges">
+        <text class="badge badge-plat">{{result.platform}}</text>
+        <text class="badge badge-kind">{{result.kind === 'video' ? '无水印视频' : '高清图集'}}</text>
+        <text wx:if="{{result.author}}" class="author-tag">@{{result.author}}</text>
+      </view>
+      <button class="btn-auto switch-link-btn" hover-class="soft-hover" bindtap="backHome">换个链接</button>
+    </view>
+    <view class="work-title">{{title}}</view>
+
+    <button class="primary save-all-btn" hover-class="primary-hover" bindtap="save" data-mode="all" disabled="{{busy}}">
+      {{busy ? status : '一键保存全部素材'}}
+    </button>
+
+    <view wx:if="{{downloading}}" class="transfer">
+      <view class="row transfer-head">
+        <view class="transfer-left">
+          <text>{{amount || '正在连接…'}}</text>
+          <text wx:if="{{routeLabel}}" class="route-pill">{{routeLabel}}</text>
+        </view>
+        <view class="transfer-right">
+          <text wx:if="{{percent !== null}}" class="transfer-pct">{{percent}}%</text>
+          <button class="btn-auto cancel-dl-btn" bindtap="cancelDownload">取消下载</button>
+        </view>
+      </view>
+      <progress wx:if="{{percent !== null}}" percent="{{percent}}" stroke-width="6" border-radius="6" activeColor="{{goldMode ? '#E5C78B' : '#2563EB'}}" backgroundColor="{{goldMode ? '#262936' : '#E2E8F0'}}" />
+    </view>
+  </view>
+
+  <!-- 分类预览面板 -->
+  <view class="card panel">
+    <view class="tabs">
+      <button
+        wx:for="{{tabs}}"
+        wx:key="*this"
+        class="tab {{tab === index ? 'selected' : ''}}"
+        data-index="{{index}}"
+        bindtap="switchTab"
+      >{{item}}</button>
+    </view>
+
+    <!-- Tab 0: 视频或图集 -->
+    <block wx:if="{{tab === 0}}">
+      <block wx:if="{{result.kind === 'image'}}">
+        <view class="row tools">
+          <view class="select-head">
+            <text class="count-text">共 {{result.items.length}} 张</text>
+            <button class="btn-auto select-all-btn" bindtap="toggleSelectAll">
+              {{selectedCount === result.items.length ? '取消全选' : '全选'}}
+            </button>
+          </view>
+          <button class="btn-auto soft" hover-class="soft-hover" data-mode="selected" bindtap="save" disabled="{{busy || !selectedCount}}">
+            保存选中 ({{selectedCount}})
+          </button>
+        </view>
+        <view class="grid">
+          <view class="tile {{slides[index].checked ? 'tile-checked' : ''}}" wx:for="{{result.items}}" wx:key="*this">
+            <image
+              wx:if="{{!slides[index].failed && (slides[index].file || slides[index].previewUrl)}}"
+              class="thumb"
+              mode="aspectFill"
+              src="{{slides[index].file || slides[index].previewUrl}}"
+              data-index="{{index}}"
+              binderror="imageError"
+              bindtap="preview"
+            />
+            <button wx:else class="placeholder" data-index="{{index}}" bindtap="retry">
+              {{slides[index].failed ? '点击重试' : '加载中…'}}
+            </button>
+            <view class="tile-index">{{index + 1}}</view>
+            <view class="check-box {{slides[index].checked ? 'check-box-on' : ''}}" data-index="{{index}}" catchtap="toggleSelect">
+              {{slides[index].checked ? '✓' : ''}}
+            </view>
+            <button
+              class="btn-auto download {{slides[index].saved ? 'download-saved' : ''}}"
+              data-mode="one"
+              data-index="{{index}}"
+              bindtap="save"
+              disabled="{{busy}}"
+            >{{slides[index].saved ? '✓ 已保存' : '↓ 保存'}}</button>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="player-wrap">
+          <video wx:if="{{playing}}" class="player" src="{{videoSrc}}" autoplay controls binderror="mediaError" />
+          <view wx:else class="poster-stage" bindtap="startPlay">
+            <image wx:if="{{coverIndex >= 0 && !slides[coverIndex].failed && (slides[coverIndex].file || slides[coverIndex].previewUrl)}}" class="poster-img" mode="aspectFill" src="{{slides[coverIndex].file || slides[coverIndex].previewUrl}}" data-index="{{coverIndex}}" binderror="imageError" />
+            <view class="poster-mask">
+              <view class="play-circle">▶</view>
+              <text class="play-tip">点击在线播放预览</text>
+            </view>
+          </view>
+        </view>
+        <button class="soft full-btn" hover-class="soft-hover" bindtap="save" data-mode="video" disabled="{{busy}}">保存无水印视频到相册</button>
+        <button class="copy-link-btn" hover-class="soft-hover" bindtap="copyDirectVideo">复制视频直链（浏览器高速下载）</button>
+        <view class="bw-notice">已开启直连 CDN 优先 + 服务器中转兜底；若遇到大视频下载较慢，可点上方「复制视频直链」到手机浏览器满速下载。</view>
+      </block>
+    </block>
+
+    <!-- Tab 1: 封面 -->
+    <block wx:elif="{{tab === 1}}">
+      <block wx:if="{{coverIndex >= 0}}">
+        <view class="cover-wrap">
+          <image
+            wx:if="{{!slides[coverIndex].failed && (slides[coverIndex].file || slides[coverIndex].previewUrl)}}"
+            mode="widthFix"
+            class="cover"
+            src="{{slides[coverIndex].file || slides[coverIndex].previewUrl}}"
+            data-index="{{coverIndex}}"
+            binderror="imageError"
+            bindtap="preview"
+          />
+          <button wx:else class="placeholder cover-placeholder" bindtap="retry" data-index="{{coverIndex}}">
+            {{slides[coverIndex].failed ? '重新加载封面' : '封面加载中…'}}
+          </button>
+        </view>
+        <button class="soft full-btn" hover-class="soft-hover" data-mode="one" data-index="{{coverIndex}}" bindtap="save" disabled="{{busy}}">保存高清封面</button>
+      </block>
+      <view wx:else class="empty-tip">该作品未提供独立封面</view>
+    </block>
+
+    <!-- Tab 2 & 3: 标题 / 文案 -->
+    <block wx:else>
+      <view class="copy-box">
+        <text selectable class="copy">{{tab === 2 ? title : caption}}</text>
+      </view>
+      <view class="twin-actions">
+        <button class="soft twin-btn" hover-class="soft-hover" bindtap="copy">复制{{tabs[tab]}}</button>
+        <button class="soft twin-btn" hover-class="soft-hover" data-mode="text" bindtap="save" disabled="{{busy}}">存入「我的」</button>
+      </view>
+    </block>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+  </view>
+</view>
+
+<view wx:else class="wrap {{goldMode ? 'theme-gold' : ''}}">
+  <view class="card empty-card">
+    <view class="empty-msg">{{restoring ? '正在恢复作品…' : (error || '当前没有解析结果，请返回工作台粘贴作品链接。')}}</view>
+    <navigator wx:if="{{!restoring}}" class="primary back-nav" open-type="switchTab" url="/pages/home/home">返回工作台</navigator>
+  </view>
+</view>

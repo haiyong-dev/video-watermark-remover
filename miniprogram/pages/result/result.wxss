@@ -1,0 +1,516 @@
+.summary-card {
+  padding: 32rpx;
+}
+
+.summary-top {
+  align-items: flex-start;
+  margin-bottom: 14rpx;
+}
+
+.meta-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.switch-link-btn {
+  padding: 8rpx 18rpx;
+  border-radius: 100rpx;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 10rpx;
+}
+
+.badge-plat {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.badge-kind {
+  background: #F0F9FF;
+  color: #0369A1;
+}
+
+.author-tag {
+  font-size: 23rpx;
+  color: #64748B;
+}
+
+.work-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.save-all-btn {
+  margin-top: 28rpx;
+}
+
+.transfer {
+  margin-top: 22rpx;
+  padding: 18rpx 22rpx;
+  background: #F8FAFC;
+  border-radius: 20rpx;
+  color: #334155;
+  font-size: 24rpx;
+}
+
+.transfer-head {
+  margin-bottom: 12rpx;
+}
+
+.transfer-left {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.route-pill {
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-weight: 600;
+}
+
+.transfer-right {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.cancel-dl-btn {
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  background: #FEE2E2;
+  color: #DC2626;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.transfer-pct {
+  font-weight: 700;
+  color: #2563EB;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  padding: 24rpx;
+}
+
+/* iOS 风格分段控制器 */
+.tabs {
+  display: flex;
+  background: #F1F5F9;
+  padding: 8rpx;
+  border-radius: 22rpx;
+  margin-bottom: 24rpx;
+  gap: 6rpx;
+}
+
+.tab {
+  flex: 1;
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 16rpx 0;
+  color: #64748B;
+  border-radius: 16rpx;
+  transition: all 0.18s ease;
+}
+
+.selected {
+  background: #FFFFFF;
+  color: #1D4ED8;
+  font-weight: 700;
+  box-shadow: 0 4rpx 14rpx rgba(15, 23, 42, 0.08);
+}
+
+.tools {
+  margin: 8rpx 0 22rpx;
+}
+
+.count-text {
+  font-size: 25rpx;
+  font-weight: 500;
+  color: #475569;
+}
+
+/* 图集网格 */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20rpx;
+  background: #F1F5F9;
+  height: 410rpx;
+  border: 1rpx solid rgba(15, 23, 42, 0.05);
+}
+
+.thumb,
+.placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+  font-size: 25rpx;
+  min-height: 180rpx;
+}
+
+.select-head {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.select-all-btn {
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.tile-checked {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3rpx rgba(59, 130, 246, 0.25);
+}
+
+.check-box {
+  position: absolute;
+  right: 12rpx;
+  top: 12rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.42);
+  border: 2rpx solid rgba(255, 255, 255, 0.85);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-box-on {
+  background: #2563EB;
+  border-color: #FFFFFF;
+}
+
+.tile-index {
+  position: absolute;
+  left: 12rpx;
+  top: 12rpx;
+  min-width: 40rpx;
+  height: 40rpx;
+  padding: 0 12rpx;
+  border-radius: 100rpx;
+  background: rgba(15, 23, 42, 0.56);
+  color: #FFFFFF;
+  font-size: 21rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.download {
+  position: absolute;
+  right: 12rpx;
+  bottom: 12rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 100rpx;
+  background: rgba(37, 99, 235, 0.92);
+  color: #FFFFFF;
+  font-size: 23rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 16rpx rgba(37, 99, 235, 0.28);
+}
+
+.download-saved {
+  background: rgba(16, 185, 129, 0.92);
+}
+
+/* 视频与封面 */
+.player-wrap,
+.cover-wrap {
+  overflow: hidden;
+  border-radius: 22rpx;
+  background: #0F172A;
+  margin-bottom: 22rpx;
+}
+
+.cover-wrap {
+  background: #F1F5F9;
+}
+
+.player {
+  width: 100%;
+  height: 540rpx;
+  display: block;
+}
+
+.poster-stage {
+  position: relative;
+  width: 100%;
+  height: 460rpx;
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.poster-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.78;
+}
+
+.poster-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.32);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.play-circle {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0F172A;
+  font-size: 38rpx;
+  padding-left: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.28);
+}
+
+.play-tip {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.bw-notice {
+  margin-top: 18rpx;
+  padding: 16rpx 20rpx;
+  background: #F8FAFC;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  line-height: 1.65;
+  color: #64748B;
+}
+
+.cover {
+  width: 100%;
+  display: block;
+}
+
+.cover-placeholder {
+  height: 360rpx;
+}
+
+.full-btn {
+  width: 100%;
+  padding: 24rpx 0;
+}
+
+.copy-link-btn {
+  margin-top: 14rpx;
+  width: 100%;
+  padding: 22rpx 0;
+  border-radius: 20rpx;
+  background: #F8FAFC;
+  border: 1rpx solid #E2E8F0;
+  color: #334155;
+  font-size: 25rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 文案框 */
+.copy-box {
+  background: #F8FAFC;
+  border: 1rpx solid #E2E8F0;
+  border-radius: 22rpx;
+  padding: 26rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.copy {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 27rpx;
+  line-height: 1.75;
+  color: #1E293B;
+}
+
+.twin-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.twin-btn {
+  width: 100%;
+  padding: 22rpx 0;
+}
+
+.empty-tip {
+  padding: 48rpx 0;
+  text-align: center;
+  color: #94A3B8;
+  font-size: 26rpx;
+}
+
+.empty-card {
+  text-align: center;
+  padding: 56rpx 36rpx;
+}
+
+.empty-msg {
+  font-size: 27rpx;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 32rpx;
+}
+
+.back-nav {
+  text-align: center;
+}
+
+/* ==================== 结果页曜石黑金皮肤 ==================== */
+.theme-gold .work-title,
+.theme-gold .copy {
+  color: #F5F2EB;
+}
+
+.theme-gold .badge-plat,
+.theme-gold .badge-kind {
+  background: rgba(229, 199, 139, 0.14);
+  color: #E5C78B;
+}
+
+.theme-gold .author-tag,
+.theme-gold .count-text,
+.theme-gold .empty-msg {
+  color: #9CA3AF;
+}
+
+.theme-gold .switch-link-btn,
+.theme-gold .select-all-btn {
+  background: #232632;
+  color: #D1D5DB;
+}
+
+.theme-gold .transfer,
+.theme-gold .copy-box {
+  background: #0E1016;
+  border-color: #252834;
+  color: #D1D5DB;
+}
+
+.theme-gold .transfer-pct {
+  color: #E5C78B;
+}
+
+.theme-gold .tabs {
+  background: #0E1016;
+  border: 1rpx solid rgba(229, 199, 139, 0.12);
+}
+
+.theme-gold .tab {
+  color: #9CA3AF;
+}
+
+.theme-gold .selected {
+  background: linear-gradient(135deg, #F0D9A3 0%, #D4AF63 100%);
+  color: #16130E;
+}
+
+.theme-gold .tile {
+  background: #1B1E27;
+  border-color: rgba(229, 199, 139, 0.12);
+}
+
+.theme-gold .tile-checked {
+  border-color: #E5C78B;
+  box-shadow: 0 0 0 3rpx rgba(229, 199, 139, 0.28);
+}
+
+.theme-gold .check-box-on {
+  background: #D4AF63;
+  color: #16130E;
+}
+
+.theme-gold .download {
+  background: linear-gradient(135deg, #F0D9A3 0%, #D4AF63 100%);
+  color: #16130E;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.35);
+}
+
+.theme-gold .download-saved {
+  background: rgba(16, 185, 129, 0.92);
+  color: #FFFFFF;
+}
+
+.theme-gold .cancel-dl-btn {
+  background: rgba(239, 68, 68, 0.16);
+  color: #FCA5A5;
+}
+
+.theme-gold .play-circle {
+  background: linear-gradient(135deg, #F0D9A3 0%, #D4AF63 100%);
+  color: #16130E;
+}
+
+.theme-gold .bw-notice {
+  background: #0E1016;
+  border: 1rpx solid #252834;
+  color: #9CA3AF;
+}
+
+.theme-gold .route-pill {
+  background: rgba(229, 199, 139, 0.14);
+  color: #E5C78B;
+}
+
+.theme-gold .copy-link-btn {
+  background: #1B1E27;
+  border-color: #262936;
+  color: #E5E7EB;
+}

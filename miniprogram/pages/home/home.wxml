@@ -1,0 +1,162 @@
+<view class="page-home {{goldMode ? 'theme-gold' : ''}}">
+  <!-- 顶部沉浸式品牌渐变区 -->
+  <view class="hero" style="padding-top: {{navTop}}px;">
+    <view class="orb orb-1"></view>
+    <view class="orb orb-2"></view>
+    <view class="hero-inner">
+      <view class="brand-bar" style="height: {{navHeight}}px;">
+        <image class="brand-logo" src="/assets/haiyong-logo.jpg" mode="aspectFill" />
+        <text class="brand-name">海拥工作台</text>
+        <view wx:if="{{quota && quota.is_vip}}" class="vip-pill">✦ 黑金权益</view>
+      </view>
+      <view class="hero-copy">
+        <view class="hero-title">视频提取去水印</view>
+        <view class="hero-sub">无水印原画视频 · 高清图集 · 文案一键提取</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主体内容区 -->
+  <view class="body">
+    <!-- 首月早鸟未领取时的快捷入口条 -->
+    <button wx:if="{{quota && quota.can_claim_early_bird && !showVipModal}}" class="early-banner" hover-class="bento-hover" bindtap="openVipModal">
+      <view class="early-left">
+        <text class="early-tag">首月福利</text>
+        <text class="early-text">免费领取 {{quota.early_bird_days || 30}} 天黑金权益与专属皮肤</text>
+      </view>
+      <text class="early-go">立即领取 ›</text>
+    </button>
+
+    <!-- 剪贴板自动识别浮条 -->
+    <view wx:if="{{clipLink}}" class="clip-banner">
+      <view class="clip-info">
+        <view class="clip-title">检测到剪贴板作品链接</view>
+        <view class="clip-url">{{clipLink}}</view>
+      </view>
+      <view class="clip-actions">
+        <button class="btn-auto clip-ignore" bindtap="dismissClip">忽略</button>
+        <button class="btn-auto clip-go" hover-class="primary-hover" bindtap="useClipAndParse">立即解析</button>
+      </view>
+    </view>
+
+    <!-- 核心解析卡片（悬浮叠加） -->
+    <view class="card parser-card">
+      <view class="parser-head">
+        <view class="title-group">
+          <view class="title-bar"></view>
+          <text class="heading">作品链接</text>
+        </view>
+        <view class="input-actions">
+          <button wx:if="{{input}}" class="btn-auto clear-btn" hover-class="clear-hover" disabled="{{busy}}" bindtap="clearInput">清空</button>
+          <button class="btn-auto paste-btn" hover-class="soft-hover" disabled="{{busy}}" bindtap="paste">粘贴链接</button>
+        </view>
+      </view>
+
+      <view class="entry-box {{hasLink ? 'entry-box-ready' : ''}}">
+        <textarea
+          class="entry"
+          value="{{input}}"
+          bindinput="edit"
+          placeholder="在这里粘贴作品链接或整段分享文案…"
+          placeholder-class="entry-placeholder"
+          maxlength="4096"
+          disabled="{{busy}}"
+        />
+        <view class="entry-foot">
+          <view wx:if="{{hasLink}}" class="link-badge">
+            <view class="status-dot"></view>
+            <text>已识别有效链接，点击下方即可解析</text>
+          </view>
+          <text wx:else class="entry-hint">自动提取文案中的链接，无需手动删字</text>
+        </view>
+      </view>
+
+      <view wx:if="{{error}}" class="error">{{error}}</view>
+
+      <button class="primary parse-btn" hover-class="primary-hover" bindtap="parse" disabled="{{busy}}" loading="{{busy}}">
+        {{busy ? '正在解析作品…' : '一键解析去水印'}}
+      </button>
+
+      <!-- 黑金权益 / 每日免费额度状态条 -->
+      <view wx:if="{{quota}}" class="quota-bar">
+        <view wx:if="{{quota.is_vip}}" class="quota-pills">
+          <text class="quota-chip quota-chip-vip">✦ 黑金不限次 · 免广告</text>
+          <text class="quota-chip">剩余 {{quota.vip_days_left}} 天</text>
+        </view>
+        <view wx:else class="quota-pills">
+          <text class="quota-chip">今日免费剩余 {{quota.daily_remaining}}/{{quota.daily_limit}} 次</text>
+          <text wx:if="{{quota.bonus_remaining > 0}}" class="quota-chip quota-chip-bonus">额外额度 {{quota.bonus_remaining}}</text>
+        </view>
+      </view>
+
+      <!-- 支持平台标签 -->
+      <view class="platforms">
+        <view class="plat-pill"><view class="plat-dot dot-dy"></view><text>抖音</text></view>
+        <view class="plat-pill"><view class="plat-dot dot-ks"></view><text>快手</text></view>
+        <view class="plat-pill"><view class="plat-dot dot-xhs"></view><text>小红书</text></view>
+        <view class="plat-pill"><view class="plat-dot dot-bili"></view><text>哔哩哔哩</text></view>
+      </view>
+    </view>
+
+    <!-- 使用指南入口卡片 -->
+    <view class="section-title">
+      <text>新手引导</text>
+      <text class="section-sub">一分钟上手</text>
+    </view>
+
+    <button class="card guide-banner" hover-class="bento-hover" bindtap="guide">
+      <view class="guide-left">
+        <view class="bento-icon icon-sky">
+          <view class="guide-icon">?</view>
+        </view>
+        <view class="guide-text">
+          <view class="bento-title">使用指南</view>
+          <view class="bento-desc">抖音 · 快手 · 小红书 · B站 复制链接图文教程</view>
+        </view>
+      </view>
+      <view class="chevron"></view>
+    </button>
+
+    <view class="foot">请处理本人创作或已获授权的作品</view>
+  </view>
+
+  <!-- 首月黑金权益领取与皮肤选择弹窗 -->
+  <view wx:if="{{showVipModal}}" class="vip-mask" catchtouchmove="true">
+    <view class="vip-dialog">
+      <view class="vip-dialog-orb"></view>
+
+      <!-- Step 1: 领取权益 -->
+      <block wx:if="{{vipModalStep === 'claim'}}">
+        <view class="vip-dialog-badge">LIMITED · 上线首月福利</view>
+        <view class="vip-dialog-title">免费领取 {{quota.early_bird_days || 30}} 天黑金权益</view>
+        <view class="vip-dialog-sub">活动截止 {{quota.early_bird_until || '上线满月'}}，每位用户限领 1 次</view>
+
+        <view class="vip-perks">
+          <view class="perk-row"><text class="perk-star">✦</text><text>视频与图集解析不限次数</text></view>
+          <view class="perk-row"><text class="perk-star">✦</text><text>全程纯净体验，免广告打扰</text></view>
+          <view class="perk-row"><text class="perk-star">✦</text><text>解锁专属「曜石黑金」尊享皮肤</text></view>
+        </view>
+
+        <button class="vip-cta" hover-class="primary-hover" bindtap="claimVip" disabled="{{claimingVip}}" loading="{{claimingVip}}">
+          {{claimingVip ? '正在领取…' : '立即免费领取'}}
+        </button>
+        <button class="vip-skip" bindtap="dismissVipModal" disabled="{{claimingVip}}">暂不领取</button>
+      </block>
+
+      <!-- Step 2: 领取成功，选择是否立即启用黑金皮肤 -->
+      <block wx:else>
+        <view class="vip-dialog-badge">✦ 领取成功</view>
+        <view class="vip-dialog-title">已获 {{quota.early_bird_days || 30}} 天黑金权益</view>
+        <view class="vip-dialog-sub">有效期至 {{quota.vip_until_str}} · 权益到期后黑金皮肤将自动恢复默认蓝</view>
+
+        <view class="skin-preview-box">
+          <view class="skin-preview-title">是否立即换上「曜石黑金」皮肤？</view>
+          <view class="skin-preview-desc">权益有效期内，随时可在「我的」页面自由切换黑金或海洋蓝皮肤。</view>
+        </view>
+
+        <button class="vip-cta" hover-class="primary-hover" bindtap="chooseGoldSkin">立即使用黑金皮肤</button>
+        <button class="vip-secondary" hover-class="bento-hover" bindtap="keepBlueSkin">暂不使用（保持海洋蓝）</button>
+      </block>
+    </view>
+  </view>
+</view>
