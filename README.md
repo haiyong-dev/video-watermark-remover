@@ -18,7 +18,9 @@
 > **不想自己部署？** 微信扫一扫下方小程序码即可直接免费体验线上版（上线首月免费领取 30 天无广告黑金权益与专属黑金皮肤）。
 
 <div align="center">
-  <img src="docs/miniprogram-qr.jpg" width="220" alt="海拥视频提取去水印 微信小程序码" />
+  <a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/miniprogram-qr.jpg">
+    <img src="docs/miniprogram-qr.jpg" width="220" alt="海拥视频提取去水印 微信小程序码" />
+  </a>
   <br />
   <sub>微信扫码或搜索「<b>海拥视频提取去水印</b>」立即体验</sub>
 </div>
@@ -33,9 +35,9 @@
     <td align="center"><b>✦ 曜石黑金 · 工作台</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/preview-pop-home.jpg" width="220" alt="多巴胺橙工作台" /></td>
-    <td align="center"><img src="docs/preview-pop-mine.jpg" width="220" alt="多巴胺橙我的" /></td>
-    <td align="center"><img src="docs/preview-gold-home.jpg" width="220" alt="曜石黑金工作台" /></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/preview-pop-home.jpg"><img src="docs/preview-pop-home.jpg" width="220" alt="多巴胺橙工作台" /></a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/preview-pop-mine.jpg"><img src="docs/preview-pop-mine.jpg" width="220" alt="多巴胺橙我的" /></a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/preview-gold-home.jpg"><img src="docs/preview-gold-home.jpg" width="220" alt="曜石黑金工作台" /></a></td>
   </tr>
   <tr>
     <td align="center"><b>✦ 曜石黑金 · 我的</b></td>
@@ -43,9 +45,9 @@
     <td align="center"><b>🌊 清透海洋蓝 · 我的</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/preview-gold-mine.jpg" width="220" alt="曜石黑金我的" /></td>
-    <td align="center"><img src="docs/preview-blue-home.jpg" width="220" alt="清透海洋蓝工作台" /></td>
-    <td align="center"><img src="docs/preview-blue-mine.jpg" width="220" alt="清透海洋蓝我的" /></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/preview-gold-mine.jpg"><img src="docs/preview-gold-mine.jpg" width="220" alt="曜石黑金我的" /></a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/preview-blue-home.jpg"><img src="docs/preview-blue-home.jpg" width="220" alt="清透海洋蓝工作台" /></a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/preview-blue-mine.jpg"><img src="docs/preview-blue-mine.jpg" width="220" alt="清透海洋蓝我的" /></a></td>
   </tr>
 </table>
 </div>
