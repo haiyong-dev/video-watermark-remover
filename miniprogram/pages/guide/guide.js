@@ -1,4 +1,4 @@
-const { isGoldActive, syncThemeChrome } = require('../../utils/common')
+const { getActiveTheme, getThemeClass, syncThemeChrome } = require('../../utils/common')
 
 const guides = [
   { id: 'douyin', name: '抖音', steps: [
@@ -19,11 +19,11 @@ const guides = [
   ] }
 ]
 Page({
-  data: { guides, current: guides[0], active: 0, goldMode: false },
+  data: { guides, current: guides[0], active: 0, themeClass: '' },
   onShow() {
-    const goldMode = isGoldActive()
-    this.setData({ goldMode })
-    syncThemeChrome(goldMode)
+    const theme = getActiveTheme()
+    this.setData({ themeClass: getThemeClass(theme) })
+    syncThemeChrome(theme)
   },
   select(e) {
     const active = Number(e.currentTarget.dataset.index)

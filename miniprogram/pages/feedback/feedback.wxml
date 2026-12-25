@@ -1,4 +1,4 @@
-<view class="wrap {{goldMode ? 'theme-gold' : ''}}">
+<view class="wrap {{themeClass}}">
   <!-- 激励横幅 -->
   <view class="reward-banner">
     <view class="reward-title">✦ 反馈有礼 · 采纳即赠 7 天黑金权益</view>

@@ -1,6 +1,6 @@
-<view class="wrap {{goldMode ? 'theme-gold' : ''}}">
+<view class="wrap {{themeClass}}">
   <!-- 品牌与黑金权益概览卡 -->
-  <view class="profile-card {{quota && quota.is_vip ? 'profile-vip' : ''}}">
+  <view class="profile-card {{theme === 'gold' ? 'profile-vip' : ''}}">
     <view class="profile-orb"></view>
     <view class="profile-top">
       <image class="brand-mark" src="/assets/haiyong-logo.jpg" mode="aspectFill" />
@@ -34,17 +34,17 @@
     </view>
   </view>
 
-  <!-- 专属皮肤切换卡（黑金权益生效期间可见） -->
-  <view wx:if="{{quota && quota.is_vip}}" class="card skin-card">
-    <view class="row">
-      <view>
-        <view class="skin-title">尊享外观主题</view>
-        <view class="sub">黑金权益已解锁专属曜石黑金皮肤</view>
-      </view>
-      <view class="skin-switch">
-        <button class="btn-auto skin-opt {{themePref !== 'blue' ? 'skin-opt-on' : ''}}" data-mode="gold" bindtap="switchSkin">黑金</button>
-        <button class="btn-auto skin-opt {{themePref === 'blue' ? 'skin-opt-on' : ''}}" data-mode="blue" bindtap="switchSkin">海洋蓝</button>
-      </view>
+  <!-- 外观主题切换卡（海洋蓝 / 蓝粉梦境 / 多巴胺橙免费，黑金专享） -->
+  <view class="card skin-card">
+    <view class="skin-head">
+      <view class="skin-title">外观主题皮肤</view>
+      <view class="sub">海洋蓝、蓝粉梦境、多巴胺橙免费切换{{quota && quota.is_vip ? '，黑金已解锁' : ''}}</view>
+    </view>
+    <view class="skin-grid">
+      <button class="skin-opt {{theme === 'blue' ? 'skin-opt-on' : ''}}" data-mode="blue" bindtap="switchSkin">海洋蓝</button>
+      <button class="skin-opt {{theme === 'pink' ? 'skin-opt-on' : ''}}" data-mode="pink" bindtap="switchSkin">蓝粉梦境</button>
+      <button class="skin-opt {{theme === 'pop' ? 'skin-opt-on' : ''}}" data-mode="pop" bindtap="switchSkin">多巴胺橙</button>
+      <button class="skin-opt {{theme === 'gold' ? 'skin-opt-on' : ''}}" data-mode="gold" bindtap="switchSkin">✦ 黑金</button>
     </view>
   </view>
 

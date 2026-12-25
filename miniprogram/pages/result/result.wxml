@@ -1,4 +1,4 @@
-<view wx:if="{{result}}" class="wrap {{goldMode ? 'theme-gold' : ''}}">
+<view wx:if="{{result}}" class="wrap {{themeClass}}">
   <!-- 作品概览卡片 -->
   <view class="card summary-card">
     <view class="row summary-top">
@@ -26,7 +26,7 @@
           <button class="btn-auto cancel-dl-btn" bindtap="cancelDownload">取消下载</button>
         </view>
       </view>
-      <progress wx:if="{{percent !== null}}" percent="{{percent}}" stroke-width="6" border-radius="6" activeColor="{{goldMode ? '#E5C78B' : '#2563EB'}}" backgroundColor="{{goldMode ? '#262936' : '#E2E8F0'}}" />
+      <progress wx:if="{{percent !== null}}" percent="{{percent}}" stroke-width="6" border-radius="6" activeColor="{{theme === 'gold' ? '#E5C78B' : (theme === 'pop' ? '#18152A' : (theme === 'pink' ? '#7B9DC6' : '#2563EB'))}}" backgroundColor="{{theme === 'gold' ? '#262936' : '#E2E8F0'}}" />
     </view>
   </view>
 
@@ -138,7 +138,7 @@
   </view>
 </view>
 
-<view wx:else class="wrap {{goldMode ? 'theme-gold' : ''}}">
+<view wx:else class="wrap {{themeClass}}">
   <view class="card empty-card">
     <view class="empty-msg">{{restoring ? '正在恢复作品…' : (error || '当前没有解析结果，请返回工作台粘贴作品链接。')}}</view>
     <navigator wx:if="{{!restoring}}" class="primary back-nav" open-type="switchTab" url="/pages/home/home">返回工作台</navigator>

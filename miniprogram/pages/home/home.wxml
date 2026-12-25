@@ -1,4 +1,4 @@
-<view class="page-home {{goldMode ? 'theme-gold' : ''}}">
+<view class="page-home {{themeClass}}">
   <!-- 顶部沉浸式品牌渐变区 -->
   <view class="hero" style="padding-top: {{navTop}}px;">
     <view class="orb orb-1"></view>

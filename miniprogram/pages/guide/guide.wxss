@@ -194,3 +194,55 @@
 .theme-gold .shot {
   border-color: rgba(229, 199, 139, 0.22);
 }
+
+/* ==================== 使用指南蓝粉梦境皮肤 ==================== */
+.theme-pink .platforms .chosen {
+  background: linear-gradient(135deg, #7B9DC6 0%, #DAB3CB 100%);
+  box-shadow: 0 6rpx 18rpx rgba(123, 157, 198, 0.28);
+}
+
+.theme-pink .accent-bar {
+  background: linear-gradient(180deg, #7B9DC6 0%, #DAB3CB 100%);
+}
+
+.theme-pink .number {
+  background: #F3EEF6;
+  color: #55749B;
+}
+
+/* ==================== 使用指南多巴胺橙波普皮肤 ==================== */
+.theme-pop .platforms {
+  background: #FFFDF7;
+  border: 3rpx solid #18152A;
+  border-radius: 100rpx;
+  box-shadow: 0 6rpx 0 #18152A;
+}
+
+.theme-pop .plat-btn {
+  color: #18152A;
+  font-weight: 700;
+}
+
+.theme-pop .platforms .chosen {
+  background: #18152A;
+  color: #D4FA47;
+  border-radius: 100rpx;
+  box-shadow: none;
+}
+
+.theme-pop .accent-bar {
+  background: #FF6E2E;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .number {
+  background: #D4FA47;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .options-list,
+.theme-pop .shot {
+  background: #FAF6EE;
+  border: 2.5rpx solid #18152A;
+}

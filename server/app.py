@@ -20,6 +20,9 @@ from quota import (
     AD_ENABLED,
     QuotaStore,
     RateLimiter,
+    WECHAT_APPID,
+    WECHAT_SECRET,
+    check_msg_security,
     exchange_wechat_code,
     sign_token,
     verify_token,
@@ -113,10 +116,10 @@ async def login(request):
     inviter_id = str(body.get("inviter_id") or "").strip()[:48]
     device_id = str(body.get("device_id") or "").strip()[:64]
     try:
-        user_id = await exchange_wechat_code(request.app["client"], code, device_id)
+        user_id, raw_openid = await exchange_wechat_code(request.app["client"], code, device_id)
     except Exception as exc:
         return error(str(exc) or "静默登录失败，请稍后重试。", 400)
-    quota, invite_rewarded = request.app["quota"].ensure_user(user_id, inviter_id=inviter_id)
+    quota, invite_rewarded = request.app["quota"].ensure_user(user_id, inviter_id=inviter_id, openid=raw_openid)
     return web.json_response({
         "token": sign_token(user_id),
         "quota": quota,
@@ -165,12 +168,30 @@ async def feedback_submit(request):
             body = {}
     except Exception:
         return error("无效的请求内容。", 400)
+    content = str(body.get("content") or "").strip()
+    contact = str(body.get("contact") or "").strip()[:80]
+    if len(content) < 5 or len(content) > 500:
+        return error("反馈内容请控制在 5 到 500 字之间。", 400)
+
+    # 微信官方内容安全检测 msgSecCheck (v2)
+    if WECHAT_APPID and WECHAT_SECRET:
+        openid = request.app["quota"].get_openid(user_id)
+        if not openid:
+            return error("安全校验会话已更新，请重新提交。", 401, code="RELOGIN_REQUIRED")
+        combined = f"{content}\n{contact}" if contact else content
+        try:
+            passed, _ = await check_msg_security(request.app["client"], combined, openid=openid, scene=2)
+        except Exception:
+            return error("内容安全校验服务暂不可用，请稍后重试。", 503)
+        if not passed:
+            return error("反馈内容包含敏感或违规信息，请修改后重新提交。", 400, code="CONTENT_RISKY")
+
     try:
         item = request.app["quota"].submit_feedback(
             user_id,
             body.get("kind", "idea"),
-            body.get("content", ""),
-            body.get("contact", ""),
+            content,
+            contact,
         )
     except ValueError as exc:
         return error(str(exc), 400)

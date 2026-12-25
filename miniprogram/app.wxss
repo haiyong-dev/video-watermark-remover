@@ -226,3 +226,106 @@ button::after {
 .theme-gold .foot {
   color: #6B7280;
 }
+
+/* ==================== 蓝粉梦境免费主题 ==================== */
+.theme-pink {
+  min-height: 100vh;
+  background: #F7F0F5;
+  color: #2B3648;
+}
+
+.theme-pink .card {
+  background: #FFFFFF;
+  border-color: rgba(123, 157, 198, 0.16);
+  box-shadow: 0 10rpx 36rpx rgba(123, 157, 198, 0.08);
+}
+
+.theme-pink .primary {
+  background: linear-gradient(135deg, #7B9DC6 0%, #B8A4CC 52%, #DAB3CB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 28rpx rgba(123, 157, 198, 0.28);
+}
+
+.theme-pink .soft {
+  background: #F3EEF6;
+  color: #55749B;
+  border-color: #C5D6ED;
+}
+
+.theme-pink .soft-hover {
+  background: #E8E2F0;
+}
+
+.theme-pink .chevron {
+  border-right-color: #9BB2D1;
+  border-top-color: #9BB2D1;
+}
+
+/* ==================== 多巴胺橙波普主题（Neo-Brutalist Pop） ==================== */
+.theme-pop {
+  min-height: 100vh;
+  background: #FF6E2E;
+  color: #18152A;
+}
+
+.theme-pop .card {
+  background: #FFFDF7;
+  border: 3rpx solid #18152A;
+  border-radius: 34rpx;
+  box-shadow: 0 8rpx 0 #18152A;
+}
+
+.theme-pop .heading {
+  color: #18152A;
+  font-weight: 800;
+}
+
+.theme-pop .sub {
+  color: #5C566E;
+}
+
+.theme-pop .section-title {
+  color: #18152A;
+  font-weight: 800;
+}
+
+.theme-pop .primary {
+  background: #18152A;
+  color: #FFFDF7;
+  border-radius: 100rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 0 rgba(24, 21, 42, 0.22);
+}
+
+.theme-pop .primary-hover {
+  transform: translateY(3rpx);
+  opacity: 0.94;
+}
+
+.theme-pop .primary[disabled] {
+  background: #7A748A;
+  color: #FFFDF7;
+  box-shadow: none;
+}
+
+.theme-pop .soft {
+  background: #D4FA47;
+  color: #18152A;
+  border: 2.5rpx solid #18152A;
+  border-radius: 100rpx;
+  font-weight: 700;
+}
+
+.theme-pop .soft-hover {
+  background: #C4EC36;
+}
+
+.theme-pop .chevron {
+  border-right-color: #18152A;
+  border-top-color: #18152A;
+}
+
+.theme-pop .foot {
+  color: rgba(24, 21, 42, 0.72);
+  font-weight: 500;
+}

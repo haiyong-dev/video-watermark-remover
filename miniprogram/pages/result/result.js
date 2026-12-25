@@ -1,4 +1,4 @@
-const { buildShareMessage, isGoldActive, resolveLink, saveFile, syncThemeChrome } = require('../../utils/common')
+const { buildShareMessage, getActiveTheme, getThemeClass, resolveLink, saveFile, syncThemeChrome } = require('../../utils/common')
 const { keep } = require('../../utils/saved-text')
 
 Page({
@@ -12,15 +12,16 @@ Page({
     playing: false,
     videoSrc: '',
     routeLabel: '',
-    goldMode: false,
+    theme: 'blue',
+    themeClass: '',
     busy: false,
     error: '',
     status: ''
   },
   onShow() {
-    const goldMode = isGoldActive()
-    this.setData({ goldMode })
-    syncThemeChrome(goldMode)
+    const theme = getActiveTheme()
+    this.setData({ theme, themeClass: getThemeClass(theme) })
+    syncThemeChrome(theme)
   },
   async onLoad(options = {}) {
     let result = getApp().globalData.result

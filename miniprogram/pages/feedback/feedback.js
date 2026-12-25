@@ -1,4 +1,4 @@
-const { fetchFeedbacks, isGoldActive, submitFeedback, syncThemeChrome } = require('../../utils/common')
+const { fetchFeedbacks, getActiveTheme, getThemeClass, submitFeedback, syncThemeChrome } = require('../../utils/common')
 
 Page({
   data: {
@@ -8,12 +8,12 @@ Page({
     busy: false,
     error: '',
     items: [],
-    goldMode: false
+    themeClass: ''
   },
   onShow() {
-    const goldMode = isGoldActive()
-    this.setData({ goldMode })
-    syncThemeChrome(goldMode)
+    const theme = getActiveTheme()
+    this.setData({ themeClass: getThemeClass(theme) })
+    syncThemeChrome(theme)
     this.loadList()
   },
   async loadList() {

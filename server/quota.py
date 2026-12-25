@@ -106,6 +106,7 @@ class QuotaStore:
             """
             CREATE TABLE IF NOT EXISTS users (
                 user_id TEXT PRIMARY KEY,
+                openid TEXT DEFAULT '',
                 daily_date TEXT NOT NULL,
                 daily_used INTEGER NOT NULL DEFAULT 0,
                 vip_used_today INTEGER NOT NULL DEFAULT 0,
@@ -145,6 +146,8 @@ class QuotaStore:
             self.conn.execute("ALTER TABLE users ADD COLUMN vip_used_today INTEGER NOT NULL DEFAULT 0")
         if "early_bird_claimed" not in cols:
             self.conn.execute("ALTER TABLE users ADD COLUMN early_bird_claimed INTEGER NOT NULL DEFAULT 0")
+        if "openid" not in cols:
+            self.conn.execute("ALTER TABLE users ADD COLUMN openid TEXT DEFAULT ''")
         self.conn.commit()
 
     def close(self):
@@ -163,7 +166,7 @@ class QuotaStore:
         base = max(int(current_until or 0), now)
         return base + seconds
 
-    def ensure_user(self, user_id, inviter_id=""):
+    def ensure_user(self, user_id, inviter_id="", openid=""):
         today = today_str()
         now = int(time.time())
         cur = self.conn.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
@@ -186,12 +189,12 @@ class QuotaStore:
             self.conn.execute(
                 """
                 INSERT INTO users (
-                    user_id, daily_date, daily_used, vip_used_today, ad_bonus_today,
+                    user_id, openid, daily_date, daily_used, vip_used_today, ad_bonus_today,
                     bonus_remaining, vip_until, early_bird_claimed, invited_by, invited_count, created_at
                 )
-                VALUES (?, ?, 0, 0, 0, ?, ?, 0, ?, 0, ?)
+                VALUES (?, ?, ?, 0, 0, 0, ?, ?, 0, ?, 0, ?)
                 """,
-                (user_id, today, initial_bonus, vip_until, valid_inviter, now),
+                (user_id, openid or "", today, initial_bonus, vip_until, valid_inviter, now),
             )
             if valid_inviter:
                 inv_row = self.conn.execute("SELECT vip_until FROM users WHERE user_id = ?", (valid_inviter,)).fetchone()
@@ -203,10 +206,20 @@ class QuotaStore:
                 invite_rewarded = True
             self.conn.commit()
         else:
+            changed = False
+            if openid and not (row["openid"] or ""):
+                self.conn.execute("UPDATE users SET openid = ? WHERE user_id = ?", (openid, user_id))
+                changed = True
             if row["daily_date"] != today:
                 self._refresh_day(user_id, today)
+                changed = True
+            if changed:
                 self.conn.commit()
         return self.get_status(user_id), invite_rewarded
+
+    def get_openid(self, user_id):
+        row = self.conn.execute("SELECT openid FROM users WHERE user_id = ?", (user_id,)).fetchone()
+        return (row["openid"] or "") if row else ""
 
     def claim_early_bird(self, user_id):
         """上线活动期内主动领取 30 天黑金权益（每人限领一次）。"""
@@ -423,8 +436,81 @@ class QuotaStore:
             return self._format_feedback(updated), False
 
 
+_ACCESS_TOKEN_CACHE = {"token": "", "expires_at": 0.0}
+
+
+async def get_wechat_access_token(http_client):
+    """获取并缓存微信小程序接口调用凭据 access_token。"""
+    if not (WECHAT_APPID and WECHAT_SECRET):
+        return ""
+    now = time.monotonic()
+    if _ACCESS_TOKEN_CACHE["token"] and _ACCESS_TOKEN_CACHE["expires_at"] > now:
+        return _ACCESS_TOKEN_CACHE["token"]
+    res = await http_client.get(
+        "https://api.weixin.qq.com/cgi-bin/token",
+        params={
+            "grant_type": "client_credential",
+            "appid": WECHAT_APPID,
+            "secret": WECHAT_SECRET,
+        },
+        timeout=10,
+    )
+    data = res.json()
+    token = data.get("access_token") or ""
+    if not token:
+        raise ValueError(data.get("errmsg") or "获取微信 access_token 失败")
+    expires_in = max(300, int(data.get("expires_in") or 7200))
+    _ACCESS_TOKEN_CACHE["token"] = token
+    _ACCESS_TOKEN_CACHE["expires_at"] = now + expires_in - 300
+    return token
+
+
+async def check_msg_security(http_client, content, openid="", scene=2):
+    """调用微信官方内容安全接口 wxa/msg_sec_check (v2) 检测用户自定义文本。
+
+    返回 (passed: bool, detail: dict)。
+    未配置 WECHAT_SECRET 的本地开发模式直接放行。
+    """
+    text = str(content or "").strip()
+    if not text or not (WECHAT_APPID and WECHAT_SECRET):
+        return True, {"suggest": "pass", "mode": "local_skip"}
+    if not openid:
+        return False, {"suggest": "risky", "reason": "missing_openid"}
+    token = await get_wechat_access_token(http_client)
+    res = await http_client.post(
+        "https://api.weixin.qq.com/wxa/msg_sec_check",
+        params={"access_token": token},
+        json={
+            "content": text,
+            "version": 2,
+            "scene": int(scene),
+            "openid": openid,
+        },
+        timeout=10,
+    )
+    data = res.json()
+    print(f"[msgSecCheck] errcode={data.get('errcode')} result={data.get('result')} trace_id={data.get('trace_id')}", flush=True)
+    if data.get("errcode") == 40001:
+        # access_token 失效时强制刷新重试一次
+        _ACCESS_TOKEN_CACHE["token"] = ""
+        _ACCESS_TOKEN_CACHE["expires_at"] = 0.0
+        token = await get_wechat_access_token(http_client)
+        res = await http_client.post(
+            "https://api.weixin.qq.com/wxa/msg_sec_check",
+            params={"access_token": token},
+            json={"content": text, "version": 2, "scene": int(scene), "openid": openid},
+            timeout=10,
+        )
+        data = res.json()
+        print(f"[msgSecCheck retry] errcode={data.get('errcode')} result={data.get('result')} trace_id={data.get('trace_id')}", flush=True)
+    if data.get("errcode") != 0:
+        return False, data
+    suggest = (data.get("result") or {}).get("suggest", "")
+    return suggest == "pass", data
+
+
 async def exchange_wechat_code(http_client, code, fallback_device_id=""):
-    """通过 wx.login 的 code 换取微信 OpenID；本地开发未配置 Secret 时安全回退到本地稳定 ID。"""
+    """通过 wx.login 的 code 换取微信 OpenID；返回 (user_id, raw_openid)。"""
     if WECHAT_APPID and WECHAT_SECRET and code:
         res = await http_client.get(
             "https://api.weixin.qq.com/sns/jscode2session",
@@ -440,7 +526,7 @@ async def exchange_wechat_code(http_client, code, fallback_device_id=""):
         openid = data.get("openid")
         if not openid:
             raise ValueError(data.get("errmsg") or "微信登录凭证无效")
-        return "wx_" + hashlib.sha256(openid.encode("utf-8")).hexdigest()[:20]
+        return "wx_" + hashlib.sha256(openid.encode("utf-8")).hexdigest()[:20], openid
 
     seed = (fallback_device_id or code or secrets.token_hex(8)).strip()[:64]
-    return "dev_" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:20]
+    return "dev_" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:20], ""

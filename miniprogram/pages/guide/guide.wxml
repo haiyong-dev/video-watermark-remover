@@ -1,4 +1,4 @@
-<view class="wrap {{goldMode ? 'theme-gold' : ''}}">
+<view class="wrap {{themeClass}}">
   <!-- 平台分段切换器 -->
   <view class="platforms">
     <button

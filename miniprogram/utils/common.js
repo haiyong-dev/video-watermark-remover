@@ -75,33 +75,55 @@ function setThemePref(mode) {
   try { wx.setStorageSync(themePrefKey, mode) } catch (_) {}
 }
 
-function isGoldActive(quota) {
+function getActiveTheme(quota) {
+  const pref = getThemePref()
   const q = quota || getCachedQuota()
-  if (!q || !q.is_vip) return false
-  return getThemePref() !== 'blue'
+  if (pref === 'gold') {
+    return (q && q.is_vip) ? 'gold' : 'blue'
+  }
+  if (pref === 'pink') return 'pink'
+  if (pref === 'pop') return 'pop'
+  return 'blue'
 }
 
-function syncThemeChrome(isGold, { isTab = false, customNav = false } = {}) {
+function getThemeClass(theme) {
+  if (theme === 'gold') return 'theme-gold'
+  if (theme === 'pink') return 'theme-pink'
+  if (theme === 'pop') return 'theme-pop'
+  return ''
+}
+
+function isGoldActive(quota) {
+  return getActiveTheme(quota) === 'gold'
+}
+
+function syncThemeChrome(themeOrGold, { isTab = false, customNav = false } = {}) {
+  const theme = typeof themeOrGold === 'string' ? themeOrGold : (themeOrGold ? 'gold' : 'blue')
+  const isGold = theme === 'gold'
+  const isPink = theme === 'pink'
+  const isPop = theme === 'pop'
   if (!customNav && wx.setNavigationBarColor) {
     wx.setNavigationBarColor({
       frontColor: isGold ? '#ffffff' : '#000000',
-      backgroundColor: isGold ? '#0B0D12' : '#F4F7FA',
+      backgroundColor: isGold ? '#0B0D12' : (isPop ? '#FF6E2E' : (isPink ? '#F7F0F5' : '#F4F7FA')),
       animation: { duration: 180, timingFunc: 'easeInOut' },
       fail: () => {}
     })
   }
   if (isTab && wx.setTabBarStyle) {
     wx.setTabBarStyle({
-      color: isGold ? '#6B7280' : '#94A3B8',
-      selectedColor: isGold ? '#E5C78B' : '#2563EB',
-      backgroundColor: isGold ? '#12141B' : '#FFFFFF',
-      borderStyle: isGold ? 'black' : 'white',
+      color: isPop ? '#9B96B0' : (isGold ? '#6B7280' : '#94A3B8'),
+      selectedColor: isPop ? '#D4FA47' : (isGold ? '#E5C78B' : (isPink ? '#7B9DC6' : '#2563EB')),
+      backgroundColor: isPop ? '#18152A' : (isGold ? '#12141B' : '#FFFFFF'),
+      borderStyle: (isGold || isPop) ? 'black' : 'white',
       fail: () => {}
     })
   }
   if (isTab && wx.setTabBarItem) {
-    wx.setTabBarItem({ index: 0, selectedIconPath: isGold ? 'assets/home-gold.png' : 'assets/home-on.png', fail: () => {} })
-    wx.setTabBarItem({ index: 1, selectedIconPath: isGold ? 'assets/mine-gold.png' : 'assets/mine-on.png', fail: () => {} })
+    const homeIcon = isPop ? 'assets/home-pop.png' : (isGold ? 'assets/home-gold.png' : (isPink ? 'assets/home-pink.png' : 'assets/home-on.png'))
+    const mineIcon = isPop ? 'assets/mine-pop.png' : (isGold ? 'assets/mine-gold.png' : (isPink ? 'assets/mine-pink.png' : 'assets/mine-on.png'))
+    wx.setTabBarItem({ index: 0, selectedIconPath: homeIcon, fail: () => {} })
+    wx.setTabBarItem({ index: 1, selectedIconPath: mineIcon, fail: () => {} })
   }
 }
 
@@ -184,7 +206,7 @@ async function fetchFeedbacks() {
   return []
 }
 
-async function submitFeedback(payload) {
+async function submitFeedback(payload, _retried = false) {
   let token = getToken()
   if (!token) {
     await ensureLogin()
@@ -198,6 +220,10 @@ async function submitFeedback(payload) {
     timeout: 12000
   })
   const data = res.data || {}
+  if ((res.statusCode === 401 || data.code === 'RELOGIN_REQUIRED') && !_retried) {
+    await ensureLogin()
+    return submitFeedback(payload, true)
+  }
   if (res.statusCode !== 200 || !data.item) {
     throw new Error(data.message || '提交失败，请稍后重试。')
   }
@@ -294,7 +320,9 @@ module.exports = {
   extract,
   fetchFeedbacks,
   fetchQuota,
+  getActiveTheme,
   getCachedQuota,
+  getThemeClass,
   getThemePref,
   guide,
   history,

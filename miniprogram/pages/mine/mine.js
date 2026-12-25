@@ -2,40 +2,41 @@ const {
   buildShareMessage,
   call,
   fetchQuota,
+  getActiveTheme,
   getCachedQuota,
-  getThemePref,
+  getThemeClass,
   history,
   historyKey,
-  isGoldActive,
   setThemePref,
   syncThemeChrome
 } = require('../../utils/common')
 const savedText = require('../../utils/saved-text')
 
 Page({
-  data: { items: [], notes: [], quota: null, goldMode: false, themePref: 'gold' },
+  data: { items: [], notes: [], quota: null, theme: 'blue', themeClass: '' },
   applyQuota(quota) {
     const q = quota || this.data.quota
-    const goldMode = isGoldActive(q)
-    this.setData({ quota: q, goldMode, themePref: getThemePref() })
-    syncThemeChrome(goldMode, { isTab: true })
+    const theme = getActiveTheme(q)
+    this.setData({ quota: q, theme, themeClass: getThemeClass(theme) })
+    syncThemeChrome(theme, { isTab: true })
   },
   onShow() {
     this.setData({ items: history(), notes: savedText.list() })
     const cached = getCachedQuota()
-    if (cached) this.applyQuota(cached)
+    this.applyQuota(cached)
     fetchQuota().then(quota => {
       if (quota) this.applyQuota(quota)
     })
   },
   switchSkin(e) {
     const mode = e.currentTarget.dataset.mode
-    if (!this.data.quota || !this.data.quota.is_vip) {
+    if (mode === 'gold' && (!this.data.quota || !this.data.quota.is_vip)) {
       return wx.showToast({ title: '领取黑金权益后即可切换专属皮肤', icon: 'none' })
     }
     setThemePref(mode)
     this.applyQuota(this.data.quota)
-    wx.showToast({ title: mode === 'gold' ? '已切换尊享黑金皮肤' : '已切换清透海洋蓝', icon: 'none' })
+    const names = { blue: '清透海洋蓝', pink: '蓝粉梦境', pop: '多巴胺橙', gold: '尊享黑金皮肤' }
+    wx.showToast({ title: '已切换' + (names[mode] || '默认皮肤'), icon: 'none' })
   },
   async readNote(e) {
     const note = this.data.notes[e.currentTarget.dataset.index]

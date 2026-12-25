@@ -5,9 +5,10 @@ const {
   ensureLogin,
   extract,
   fetchQuota,
+  getActiveTheme,
   getCachedQuota,
+  getThemeClass,
   guide,
-  isGoldActive,
   isSupportedLink,
   record,
   resolveLink,
@@ -25,7 +26,7 @@ Page({
     navTop: 44,
     navHeight: 32,
     quota: null,
-    goldMode: false,
+    themeClass: '',
     showVipModal: false,
     vipModalStep: 'claim',
     claimingVip: false,
@@ -33,19 +34,21 @@ Page({
     clipLink: ''
   },
   applyQuota(quota) {
-    if (!quota) return
-    const goldMode = isGoldActive(quota)
+    const q = quota || this.data.quota
+    const theme = getActiveTheme(q)
     const patch = {
-      quota,
-      goldMode,
-      quotaExceeded: (quota.is_vip || quota.total_remaining > 0) ? false : this.data.quotaExceeded
+      themeClass: getThemeClass(theme)
     }
-    if (quota.can_claim_early_bird && !this.vipModalDismissed && !this.data.showVipModal) {
-      patch.showVipModal = true
-      patch.vipModalStep = 'claim'
+    if (q) {
+      patch.quota = q
+      patch.quotaExceeded = (q.is_vip || q.total_remaining > 0) ? false : this.data.quotaExceeded
+      if (q.can_claim_early_bird && !this.vipModalDismissed && !this.data.showVipModal) {
+        patch.showVipModal = true
+        patch.vipModalStep = 'claim'
+      }
     }
     this.setData(patch)
-    syncThemeChrome(goldMode, { isTab: true, customNav: true })
+    syncThemeChrome(theme, { isTab: true, customNav: true })
   },
   openVipModal() {
     this.setData({ showVipModal: true, vipModalStep: 'claim' })
@@ -89,13 +92,13 @@ Page({
       this.setData({ navTop, navHeight })
     } catch (_) {}
     const cached = getCachedQuota()
-    if (cached) this.applyQuota(cached)
+    this.applyQuota(cached)
     const inviter = options && options.inviter ? decodeURIComponent(options.inviter) : ''
     ensureLogin(inviter).then(quota => this.applyQuota(quota))
   },
   onShow() {
     const cached = getCachedQuota()
-    if (cached) this.applyQuota(cached)
+    this.applyQuota(cached)
     const app = getApp().globalData
     if (app.retryLink) {
       this.setData({
@@ -107,8 +110,6 @@ Page({
         clipText: ''
       })
       app.retryLink = ''
-    } else {
-      this.detectClipboard()
     }
     fetchQuota().then(quota => this.applyQuota(quota))
   },

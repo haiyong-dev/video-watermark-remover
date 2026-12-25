@@ -514,3 +514,102 @@
   border-color: #262936;
   color: #E5E7EB;
 }
+
+/* ==================== 结果页蓝粉梦境皮肤 ==================== */
+.theme-pink .badge-plat,
+.theme-pink .route-pill {
+  background: #F3EEF6;
+  color: #55749B;
+}
+
+.theme-pink .transfer-pct,
+.theme-pink .selected {
+  color: #5D7EA8;
+}
+
+.theme-pink .tile-checked {
+  border-color: #7B9DC6;
+  box-shadow: 0 0 0 3rpx rgba(123, 157, 198, 0.24);
+}
+
+.theme-pink .check-box-on,
+.theme-pink .download {
+  background: linear-gradient(135deg, #7B9DC6 0%, #DAB3CB 100%);
+  color: #FFFFFF;
+}
+
+.theme-pink .download-saved {
+  background: rgba(16, 185, 129, 0.92);
+}
+
+/* ==================== 结果页多巴胺橙波普皮肤 ==================== */
+.theme-pop .badge-plat {
+  background: #D4FA47;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .badge-kind {
+  background: #B59BFF;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .switch-link-btn,
+.theme-pop .select-all-btn {
+  background: #FAF6EE;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .tabs {
+  background: #FAF6EE;
+  border: 2.5rpx solid #18152A;
+  border-radius: 100rpx;
+}
+
+.theme-pop .selected {
+  background: #18152A;
+  color: #D4FA47;
+  border-radius: 100rpx;
+}
+
+.theme-pop .tile {
+  border: 2.5rpx solid #18152A;
+}
+
+.theme-pop .tile-checked {
+  border-color: #18152A;
+  box-shadow: 0 6rpx 0 #18152A;
+}
+
+.theme-pop .check-box-on,
+.theme-pop .download {
+  background: #18152A;
+  color: #D4FA47;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .download-saved {
+  background: #D4FA47;
+  color: #18152A;
+}
+
+.theme-pop .copy-link-btn,
+.theme-pop .bw-notice,
+.theme-pop .transfer,
+.theme-pop .copy-box {
+  background: #FAF6EE;
+  border: 2rpx solid #18152A;
+  color: #18152A;
+}
+
+.theme-pop .route-pill {
+  background: #D4FA47;
+  color: #18152A;
+  border: 1.5rpx solid #18152A;
+}
+
+.theme-pop .transfer-pct {
+  color: #18152A;
+}

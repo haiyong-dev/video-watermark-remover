@@ -250,3 +250,67 @@
 .theme-gold .fb-reply {
   color: #D1D5DB;
 }
+
+/* ==================== 反馈页蓝粉梦境皮肤 ==================== */
+.theme-pink .reward-banner {
+  background: linear-gradient(135deg, #7B9DC6 0%, #B2BDD9 52%, #DAB3CB 100%);
+  box-shadow: 0 12rpx 30rpx rgba(123, 157, 198, 0.24);
+}
+
+.theme-pink .kind-on {
+  background: #F3EEF6;
+  color: #55749B;
+  border-color: #C5D6ED;
+}
+
+.theme-pink .tag-kind {
+  background: #F3EEF6;
+  color: #55749B;
+}
+
+/* ==================== 反馈页多巴胺橙波普皮肤 ==================== */
+.theme-pop .reward-banner {
+  background: #18152A;
+  border: 3rpx solid #18152A;
+  box-shadow: 0 8rpx 0 rgba(24, 21, 42, 0.24);
+}
+
+.theme-pop .reward-title {
+  color: #D4FA47;
+}
+
+.theme-pop .reward-desc {
+  color: rgba(255, 253, 247, 0.85);
+}
+
+.theme-pop .kind-btn {
+  background: #FAF6EE;
+  border: 2.5rpx solid #18152A;
+  color: #18152A;
+}
+
+.theme-pop .kind-on {
+  background: #D4FA47;
+  color: #18152A;
+  box-shadow: 0 4rpx 0 #18152A;
+}
+
+.theme-pop .box,
+.theme-pop .contact-input,
+.theme-pop .fb-reply {
+  background: #FAF6EE;
+  border: 2.5rpx solid #18152A;
+  color: #18152A;
+}
+
+.theme-pop .tag-kind {
+  background: #B59BFF;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .status-adopted {
+  background: #D4FA47;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}

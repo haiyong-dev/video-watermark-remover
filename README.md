@@ -15,19 +15,37 @@
 
 ## 界面预览 & 在线体验
 
-> **不想自己部署？** 直接使用微信扫右侧小程序码即可免费体验线上版（上线首月免费领取 30 天无广告黑金权益与专属黑金皮肤）。
+> **不想自己部署？** 微信扫一扫下方小程序码即可直接免费体验线上版（上线首月免费领取 30 天无广告黑金权益与专属黑金皮肤）。
+
+<div align="center">
+  <img src="docs/miniprogram-qr.jpg" width="220" alt="海拥视频提取去水印 微信小程序码" />
+  <br />
+  <sub>微信扫码或搜索「<b>海拥视频提取去水印</b>」立即体验</sub>
+</div>
+
+<br />
 
 <div align="center">
 <table>
   <tr>
-    <td align="center"><b>曜石黑金皮肤</b></td>
-    <td align="center"><b>清透海洋蓝皮肤</b></td>
-    <td align="center"><b>微信扫码免费体验</b></td>
+    <td align="center"><b>🔥 多巴胺橙 · 工作台</b></td>
+    <td align="center"><b>🔥 多巴胺橙 · 我的</b></td>
+    <td align="center"><b>✦ 曜石黑金 · 工作台</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/preview-gold.jpg" width="230" alt="曜石黑金皮肤" /></td>
-    <td align="center"><img src="docs/preview-blue.jpg" width="230" alt="清透海洋蓝皮肤" /></td>
-    <td align="center"><img src="docs/miniprogram-qr.jpg" width="230" alt="微信小程序码" /></td>
+    <td align="center"><img src="docs/preview-pop-home.jpg" width="220" alt="多巴胺橙工作台" /></td>
+    <td align="center"><img src="docs/preview-pop-mine.jpg" width="220" alt="多巴胺橙我的" /></td>
+    <td align="center"><img src="docs/preview-gold-home.jpg" width="220" alt="曜石黑金工作台" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>✦ 曜石黑金 · 我的</b></td>
+    <td align="center"><b>🌊 清透海洋蓝 · 工作台</b></td>
+    <td align="center"><b>🌊 清透海洋蓝 · 我的</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/preview-gold-mine.jpg" width="220" alt="曜石黑金我的" /></td>
+    <td align="center"><img src="docs/preview-blue-home.jpg" width="220" alt="清透海洋蓝工作台" /></td>
+    <td align="center"><img src="docs/preview-blue-mine.jpg" width="220" alt="清透海洋蓝我的" /></td>
   </tr>
 </table>
 </div>
@@ -43,9 +61,10 @@
 - **直连 CDN 加速 + 服务器中转兜底**：
   - 图集缩略图、封面与视频播放优先直连平台 CDN，大幅节省个人服务器出网带宽。
   - 保存相册优先走直连高速通道，失败自动无缝回退服务器 `/media/` 中转；同时提供「复制视频直链（浏览器高速下载）」。
-- **双套主题皮肤**：默认清透海洋蓝 + 专属「曜石黑金」皮肤，支持原生顶部导航栏与底部 TabBar 动态换色，权益到期后自动恢复默认蓝。
-- **开箱即用的运营与防刷体系**：
+- **四套全站主题皮肤**：内置 **清透海洋蓝（免费）、蓝粉梦境（免费）、多巴胺橙（免费）** 与 **✦ 曜石黑金（黑金专享）** 四套皮肤，支持原生顶部导航栏与底部 TabBar 图标动态换色。
+- **开箱即用的运营、防刷与合规体系**：
   - 微信 OpenID 静默登录（本地未配 `WECHAT_SECRET` 时自动降级为开发模式，零门槛调试）。
+  - 接入微信官方内容安全接口 `wxa/msg_sec_check` (v2)，对用户反馈文本实时安全校验。
   - 每日免费额度（仅限当日有效，北京时间零点重置）+ 首月早鸟黑金领取弹窗 + 公平使用软上限。
   - 滑动窗口按用户 / IP 限频、10 分钟同链接解析结果缓存、单文件带宽大小限制。
   - 内置用户反馈提交页与轻量网页审核台（`/admin/feedback?key=ADMIN_KEY`），采纳建议一键赠送 7 天黑金权益。

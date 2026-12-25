@@ -875,3 +875,206 @@
   font-size: 24rpx;
   color: #6B7280;
 }
+
+/* ==================== 首页蓝粉梦境皮肤 ==================== */
+.theme-pink.page-home {
+  background: #F7F0F5;
+}
+
+.theme-pink .hero {
+  background: linear-gradient(145deg, #7B9DC6 0%, #B2BDD9 48%, #DAB3CB 100%);
+}
+
+.theme-pink .orb-1 {
+  background: radial-gradient(circle, rgba(247, 240, 245, 0.42) 0%, rgba(247, 240, 245, 0) 70%);
+}
+
+.theme-pink .orb-2 {
+  background: radial-gradient(circle, rgba(197, 214, 237, 0.42) 0%, rgba(197, 214, 237, 0) 72%);
+}
+
+.theme-pink .title-bar {
+  background: linear-gradient(180deg, #7B9DC6 0%, #DAB3CB 100%);
+}
+
+.theme-pink .paste-btn {
+  color: #55749B;
+  background: #F3EEF6;
+  border-color: #C5D6ED;
+}
+
+.theme-pink .entry-box-ready {
+  background: #FAF7FC;
+  border-color: #C5D6ED;
+}
+
+.theme-pink .link-badge {
+  color: #5D7EA8;
+}
+
+.theme-pink .status-dot {
+  background: #7B9DC6;
+  box-shadow: 0 0 0 6rpx rgba(123, 157, 198, 0.22);
+}
+
+.theme-pink .quota-chip-bonus {
+  color: #55749B;
+  background: #F3EEF6;
+}
+
+.theme-pink .icon-sky {
+  background: linear-gradient(135deg, #EBF1F9 0%, #F5E9F1 100%);
+  color: #6B8CB5;
+}
+
+.theme-pink .guide-icon {
+  color: #6B8CB5;
+}
+
+/* ==================== 首页多巴胺橙波普皮肤 ==================== */
+.theme-pop.page-home {
+  background: #FF6E2E;
+}
+
+.theme-pop .hero {
+  background: #FF6E2E;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.theme-pop .orb-1 {
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.35) 0%, rgba(255, 224, 130, 0) 70%);
+}
+
+.theme-pop .orb-2 {
+  background: radial-gradient(circle, rgba(212, 250, 71, 0.22) 0%, rgba(212, 250, 71, 0) 72%);
+}
+
+.theme-pop .brand-logo {
+  border: 3rpx solid #18152A;
+  box-shadow: 0 4rpx 0 #18152A;
+}
+
+.theme-pop .brand-name {
+  color: #18152A;
+  font-weight: 800;
+}
+
+.theme-pop .vip-pill {
+  background: #D4FA47;
+  border: 2.5rpx solid #18152A;
+  color: #18152A;
+  font-weight: 800;
+}
+
+.theme-pop .hero-title {
+  color: #18152A;
+  font-weight: 800;
+}
+
+.theme-pop .hero-sub {
+  color: rgba(24, 21, 42, 0.78);
+  font-weight: 600;
+}
+
+.theme-pop .title-bar {
+  background: #FF6E2E;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .paste-btn {
+  color: #18152A;
+  background: #D4FA47;
+  border: 2.5rpx solid #18152A;
+  font-weight: 700;
+}
+
+.theme-pop .clear-btn {
+  background: #F4EFE6;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .entry-box {
+  background: #FAF6EE;
+  border: 2.5rpx solid #18152A;
+  border-radius: 24rpx;
+}
+
+.theme-pop .entry-box-ready {
+  background: #F7FFE0;
+  border-color: #18152A;
+}
+
+.theme-pop .entry {
+  color: #18152A;
+}
+
+.theme-pop .link-badge {
+  color: #18152A;
+  font-weight: 700;
+}
+
+.theme-pop .status-dot {
+  background: #22C55E;
+  box-shadow: 0 0 0 4rpx rgba(24, 21, 42, 0.16);
+}
+
+.theme-pop .quota-bar {
+  background: #FAF6EE;
+  border: 2rpx solid #18152A;
+  border-radius: 20rpx;
+}
+
+.theme-pop .quota-chip {
+  color: #18152A;
+  font-weight: 700;
+}
+
+.theme-pop .quota-chip-vip {
+  background: #18152A;
+  color: #D4FA47;
+  border-radius: 100rpx;
+  padding: 6rpx 16rpx;
+}
+
+.theme-pop .quota-chip-bonus {
+  background: #D4FA47;
+  color: #18152A;
+  border: 2rpx solid #18152A;
+}
+
+.theme-pop .platforms {
+  border-top: 2rpx dashed rgba(24, 21, 42, 0.16);
+}
+
+.theme-pop .plat-pill {
+  background: #FAF6EE;
+  border: 2rpx solid #18152A;
+  color: #18152A;
+  font-weight: 700;
+}
+
+.theme-pop .section-sub {
+  color: rgba(24, 21, 42, 0.72);
+  font-weight: 600;
+}
+
+.theme-pop .icon-sky {
+  background: #B59BFF;
+  border: 2.5rpx solid #18152A;
+  color: #18152A;
+}
+
+.theme-pop .guide-icon {
+  color: #18152A;
+}
+
+.theme-pop .bento-title {
+  color: #18152A;
+  font-weight: 800;
+}
+
+.theme-pop .bento-desc {
+  color: #5C566E;
+}
