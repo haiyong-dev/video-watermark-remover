@@ -19,7 +19,7 @@
 
 <div align="center">
   <a href="https://raw.githubusercontent.com/haiyong-dev/video-watermark-remover/main/docs/miniprogram-qr.jpg">
-    <img src="docs/miniprogram-qr.jpg" width="220" alt="海拥视频提取去水印 微信小程序码" />
+    <img src="docs/miniprogram-qr.jpg" width="120" alt="海拥视频提取去水印 微信小程序码" />
   </a>
   <br />
   <sub>微信扫码或搜索「<b>海拥视频提取去水印</b>」立即体验</sub>
